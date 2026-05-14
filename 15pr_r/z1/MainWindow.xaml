@@ -1,0 +1,100 @@
+﻿<Window x:Class="z1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:z1"
+        Title="АРМ склада" Height="550" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <local:WarehouseViewModel/>
+    </Window.DataContext>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Загрузить" Command="{Binding LoadProductsCommand}" InputGestureText="F5"/>
+                <Separator/>
+                <MenuItem Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Склад">
+                <MenuItem Header="Добавить" Command="{Binding AddProductCommand}" InputGestureText="Ctrl+N"/>
+                <MenuItem Header="Редактировать" Command="{Binding EditProductCommand}" InputGestureText="Ctrl+E"/>
+                <Separator/>
+                <MenuItem Header="Удалить" Command="{Binding DeleteProductCommand}" InputGestureText="Ctrl+D"/>
+            </MenuItem>
+            <MenuItem Header="Настройки">
+                <MenuItem Header="О программе" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10">
+            <Button Command="{Binding LoadProductsCommand}" Content="Загрузить" Width="100" Margin="5"/>
+            <Button Command="{Binding AddProductCommand}" Content="Добавить" Width="100" Margin="5"/>
+            <Button Command="{Binding EditProductCommand}" Content="Редактировать" Width="100" Margin="5"/>
+            <Button Command="{Binding DeleteProductCommand}" Content="Удалить" Width="100" Margin="5"/>
+            <TextBlock Text="Загрузка..." Foreground="Red" Margin="20,0,0,0" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10">
+            <TextBlock Text="Категория:" VerticalAlignment="Center"/>
+            <ComboBox Width="150" Margin="10,0" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"/>
+            <Button Content="Сбросить" Command="{Binding ResetFilterCommand}" Width="80"/>
+        </StackPanel>
+        <Border Grid.Row="3" BorderBrush="Gray" BorderThickness="1" Margin="0,10" Padding="10" CornerRadius="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Название:" Margin="5"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SelectedProduct.Name, Mode=TwoWay}" Margin="5"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Категория:" Margin="5"/>
+                <ComboBox Grid.Row="0" Grid.Column="3" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedProduct.Category, Mode=TwoWay}" Margin="5"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Количество:" Margin="5"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding SelectedProduct.Quantity, Mode=TwoWay}" Margin="5"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="Цена:" Margin="5"/>
+                <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding SelectedProduct.Price, Mode=TwoWay}" Margin="5"/>
+            </Grid>
+        </Border>
+        <ListView Grid.Row="4" ItemsSource="{Binding FilteredProducts}" SelectedItem="{Binding SelectedProduct}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Quantity}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding Price, StringFormat=C}"/>
+                            <TextBlock Grid.Column="3" Text="{Binding Category}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>
